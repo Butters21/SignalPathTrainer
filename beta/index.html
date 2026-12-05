@@ -6,7 +6,7 @@
 <link rel="apple-touch-icon" href="../icons/icon-180.png">
 <link rel="icon" type="image/png" href="../icons/icon-192.png">
 <meta name="apple-mobile-web-app-title" content="SPT beta">
-<meta name="spt-build" content="20261114-1258-beta">
+<meta name="spt-build" content="20261205-1042-beta">
 <meta name="theme-color" content="#111418">
 <style>[hidden]{display:none!important}body{margin:0}</style>
 </head><body>
@@ -369,7 +369,7 @@ html{-webkit-text-size-adjust:100%}
 .wrap{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
 .standalone .appbar{padding-top:max(14px,env(safe-area-inset-top))}
 .ts-pick{display:flex;gap:4px}
-.narrow .appbar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px 10px;padding-block:10px 8px}.narrow .appbar .brand{grid-column:1/-1}.narrow .con-pick{min-width:0}.narrow .con-pick select{width:100%;min-width:0}.narrow .ts-pick button{min-height:44px}.ts-pick button{min-width:40px;min-height:36px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer;font-family:var(--display)}
+.narrow .appbar{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:8px 10px;padding-block:10px 8px}.narrow .appbar .brand{grid-column:1/-1}.narrow .con-pick{min-width:0}.narrow .con-pick select{width:100%;min-width:0}.narrow .ts-pick button{min-height:44px}.ts-pick button{min-width:40px;min-height:36px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer;font-family:var(--display)}
 /* iPhone and narrow touch screens: bottom tab bar */
 .dev-iphone nav .primary,.dev-phone nav .primary,.touch.narrow nav .primary{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding:4px 4px calc(4px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);border-bottom:0}
 .dev-iphone .pnav,.dev-phone .pnav,.touch.narrow .pnav{flex-direction:column;gap:3px;padding:7px 2px 5px;font-size:.68rem;border-bottom:0;border-top:2px solid transparent;min-height:50px;justify-content:center}
@@ -1226,6 +1226,10 @@ footer{margin-top:40px;color:var(--muted);font-size:.8rem;border-top:1px solid v
 .fb-chips label:has(input:checked),.fb-scale label:has(input:checked){background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .fb-chips label:has(input:focus-visible),.fb-scale label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
 .fb-body textarea{width:100%;box-sizing:border-box;background:var(--panel2);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit}
+.rp-btn{min-height:36px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer;padding:0 10px;font-size:.85rem;white-space:nowrap}
+.rp-btn:hover{border-color:var(--accent)}.narrow .rp-btn{min-height:44px;min-width:44px}
+.rp-dlg{width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 32px);border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--fg);padding:20px 0 0}
+.rp-dlg::backdrop{background:rgb(0 0 0/.55)}.rp-dlg h2{margin:0}
 </style>
 
 <div class="wrap">
@@ -7821,6 +7825,42 @@ $("#fb-copy").addEventListener("click",async()=>{const t=text();let ok=false;try
   if(!ok){const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{ok=document.execCommand("copy")}catch(e){}ta.remove()}
   $("#fb-msg").textContent=ok?"Copied. Paste it into a message to whoever sent you the link.":"Couldn't copy automatically. Use the GitHub button instead."});
 $("#fb-gh").addEventListener("click",()=>{$("#fb-msg").textContent="Opening GitHub. You'll need a free GitHub account to post; otherwise use Copy feedback."});
+})();
+
+
+/* =========================================================
+   REPORT A PROBLEM — header button, dialog, copy or GitHub issue
+   ========================================================= */
+(function(){
+const bar=document.querySelector(".appbar");if(!bar)return;
+const ERR=[];addEventListener("error",e=>{ERR.push(String(e.message).slice(0,160));if(ERR.length>5)ERR.shift()});
+const b=document.createElement("button");b.className="rp-btn";b.type="button";b.setAttribute("aria-label","Report a problem");b.title="Something wrong? Report it";
+b.innerHTML='<span aria-hidden="true">⚑</span><span class="th-lg"> Report</span>';
+const th=bar.querySelector(".th-pick");th?th.after(b):bar.appendChild(b);
+const d=document.createElement("dialog");d.className="rp-dlg";d.setAttribute("aria-labelledby","rp-h");
+d.innerHTML=`<form method="dialog" class="fb-body">
+ <h2 id="rp-h">Something wrong?</h2><p class="note" id="rp-where"></p>
+ <div class="ctl"><label for="rp-what">What went wrong?</label><textarea id="rp-what" rows="3" placeholder="e.g. Pressing MUTE on channel 3 didn't stop the sound"></textarea></div>
+ <div class="ctl"><label for="rp-exp">What did you expect to happen? (optional)</label><textarea id="rp-exp" rows="2"></textarea></div>
+ <fieldset><legend>How bad is it?</legend><div class="fb-chips"><label><input type="radio" name="rp-sev" value="Stops me using it">Stops me using it</label><label><input type="radio" name="rp-sev" value="Annoying">Annoying</label><label><input type="radio" name="rp-sev" value="Small thing">Small thing</label></div></fieldset>
+ <p class="note">The page you're on, your device type and theme are added. Don't include names, passwords or venue details.</p>
+ <div class="st-btns"><button type="button" class="btn primary" id="rp-copy">Copy report</button><a class="btn" id="rp-gh" target="_blank" rel="noopener">Send as a GitHub issue ↗</a><button class="btn" value="close">Close</button></div>
+ <p class="note" id="rp-msg" aria-live="polite"></p></form>`;
+document.body.appendChild(d);
+const $d=s=>d.querySelector(s);
+function where(){const v=(typeof curView!=="undefined"&&curView)||"home",sub=window.SUBNOW&&SUBNOW[v]?SUBNOW[v]():"",it=sub&&SUBNAV[v]?SUBNAV[v].flatMap(z=>z.items).find(i=>i.id===sub):null;
+  return {v,sub,txt:(NAMES_V[v]||v)+(it?" › "+it.t:"")}}
+function text(){const w=where(),H=document.documentElement,sev=d.querySelector('input[name="rp-sev"]:checked');
+  const dev=["dev-iphone","dev-ipad","dev-phone"].find(c=>H.classList.contains(c))||(H.classList.contains("touch")?"touch":"desktop");
+  return `Page: ${w.txt} (#${w.v}${w.sub?"/"+w.sub:""})\nHow bad: ${sev?sev.value:"—"}\n\nWhat went wrong:\n${$d("#rp-what").value.trim()||"—"}\n\nExpected:\n${$d("#rp-exp").value.trim()||"—"}\n\n---\nDevice: ${dev}, ${innerWidth}×${innerHeight} · Theme: ${window.THEME?THEME.get():"?"} · Build: ${document.querySelector('meta[name="spt-build"]')?.content||"offline file"}${ERR.length?"\nErrors seen: "+ERR.join(" | "):""}`}
+function upd(){const t=$d("#rp-what").value.trim().slice(0,60);$d("#rp-gh").href="https://github.com/Butters21/SignalPathTrainer/issues/new?labels=bug&title="+encodeURIComponent("Problem: "+(t||where().txt))+"&body="+encodeURIComponent(text())}
+b.addEventListener("click",()=>{$d("#rp-where").textContent="You're on: "+where().txt;$d("#rp-msg").textContent="";upd();d.showModal();$d("#rp-what").focus()});
+d.addEventListener("input",upd);
+$d("#rp-copy").addEventListener("click",async()=>{const t=text();let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}
+  if(!ok){const ta=document.createElement("textarea");ta.value=t;d.appendChild(ta);ta.select();try{ok=document.execCommand("copy")}catch(e){}ta.remove()}
+  $d("#rp-msg").textContent=ok?"Copied. Paste it into a message to whoever sent you the link.":"Couldn't copy automatically. Use the GitHub button instead."});
+d.addEventListener("click",e=>{if(e.target===d)d.close()});
+d.addEventListener("close",()=>{if(d.returnValue!=="close")return;$d("form").reset()});
 })();
 
 </script>
