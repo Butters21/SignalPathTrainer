@@ -6,7 +6,7 @@
 <link rel="apple-touch-icon" href="../icons/icon-180.png">
 <link rel="icon" type="image/png" href="../icons/icon-192.png">
 <meta name="apple-mobile-web-app-title" content="SPT beta">
-<meta name="spt-build" content="20261205-1044-beta">
+<meta name="spt-build" content="20261205-1056-beta">
 <meta name="theme-color" content="#111418">
 <style>[hidden]{display:none!important}body{margin:0}</style>
 </head><body>
@@ -1233,6 +1233,7 @@ footer{margin-top:40px;color:var(--muted);font-size:.8rem;border-top:1px solid v
 
 /* older Safari (< iOS 17.4) ignores writing-mode on range inputs: fall back to its own vertical slider */
 .no-vrange .bd-fd,.no-vrange .mx-fader,.no-vrange .geq input[type=range],.no-vrange .fz input[type=range]{writing-mode:horizontal-tb;direction:ltr;-webkit-appearance:slider-vertical;appearance:slider-vertical}
+.no-vrange #rg-mf{writing-mode:horizontal-tb!important;direction:ltr!important;-webkit-appearance:slider-vertical;appearance:slider-vertical}
 </style>
 
 <div class="wrap">
@@ -1293,7 +1294,7 @@ footer{margin-top:40px;color:var(--muted);font-size:.8rem;border-top:1px solid v
         <div class="ctl"><label for="fb-bad">What confused you, or didn't work?</label><textarea id="fb-bad" rows="3"></textarea></div>
         <div class="ctl"><label for="fb-want">What's missing, or what would make you come back?</label><textarea id="fb-want" rows="3"></textarea></div>
         <p class="note">Don't include names, passwords or venue details. Your device type, theme and how many pages you've opened are added so problems can be reproduced.</p>
-        <div class="st-btns"><button class="btn primary" id="fb-copy">Copy feedback</button><a class="btn" id="fb-gh" target="_blank" rel="noopener">Send as a GitHub issue ↗</a></div>
+        <div class="st-btns"><button type="button" class="btn primary" id="fb-send">Send feedback</button><button class="btn" id="fb-copy">Copy feedback</button></div>
         <p class="note" id="fb-msg" aria-live="polite"></p>
       </div>
     </details>
@@ -7810,29 +7811,37 @@ if(curView)markSeen(curView);
 })();
 
 
+
+/* send a report or feedback straight to the developer's inbox; fall back to the tester's mail app */
+window.SPT_MAIL="j.butters.rec@gmail.com";
+window.sendReport=async(subject,text,msgEl)=>{msgEl.textContent="Sending…";
+  try{const r=await fetch("https://formsubmit.co/ajax/"+SPT_MAIL,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:subject,_captcha:"false",_template:"box",message:text})});
+    const j=await r.json().catch(()=>({}));if(r.ok&&String(j.success)!=="false"){msgEl.textContent="Sent. Thank you!";return true}}catch(e){}
+  location.href="mailto:"+SPT_MAIL+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(text);
+  msgEl.textContent="Couldn't send from here, so your email app should open with the report filled in. Just press send.";return false};
+
 /* =========================================================
-   TESTER FEEDBACK — copy or open a prefilled GitHub issue
+   TESTER FEEDBACK — send by email or copy
    ========================================================= */
 (function(){
 const F=$("#st-fb");if(!F)return;
-const REPO="https://github.com/Butters21/SignalPathTrainer/issues/new";
 F.querySelector(".fb-nps").innerHTML=Array.from({length:11},(_,i)=>`<label><input type="radio" name="fb-nps" value="${i}">${i}</label>`).join("");
 const val=n=>{const x=F.querySelector(`input[name="fb-${n}"]:checked`);return x?x.value:"—"};
 function text(){const tried=[...F.querySelectorAll('[data-q="tried"] input:checked')].map(x=>x.value).join(", ")||"—";
   const H=document.documentElement,dev=["dev-iphone","dev-ipad","dev-phone"].find(c=>H.classList.contains(c))||(H.classList.contains("touch")?"touch":"desktop");
   const seen=Object.values(store.get("spt-seen",{})).reduce((a,l)=>a+l.length,0);
   return `Role: ${val("role")}\nTried: ${tried}\nEase (1-5): ${val("ease")}\nLearned something usable: ${val("learned")}\nRecommend (0-10): ${val("nps")}\n\nConfusing or broken:\n${$("#fb-bad").value.trim()||"—"}\n\nMissing / would bring me back:\n${$("#fb-want").value.trim()||"—"}\n\n---\nDevice: ${dev}, ${innerWidth}×${innerHeight} · Theme: ${window.THEME?THEME.get():"?"} · Pages opened: ${seen} · Build: ${document.querySelector('meta[name="spt-build"]')?.content||location.pathname}`}
-function upd(){$("#fb-gh").href=REPO+"?title="+encodeURIComponent("Tester feedback: "+val("role"))+"&labels=feedback&body="+encodeURIComponent(text())}
+function upd(){}
 F.addEventListener("input",upd);F.addEventListener("toggle",upd);upd();
 $("#fb-copy").addEventListener("click",async()=>{const t=text();let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}
   if(!ok){const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{ok=document.execCommand("copy")}catch(e){}ta.remove()}
-  $("#fb-msg").textContent=ok?"Copied. Paste it into a message to whoever sent you the link.":"Couldn't copy automatically. Use the GitHub button instead."});
-$("#fb-gh").addEventListener("click",()=>{$("#fb-msg").textContent="Opening GitHub. You'll need a free GitHub account to post; otherwise use Copy feedback."});
+  $("#fb-msg").textContent=ok?"Copied. Paste it into a message to whoever sent you the link.":"Couldn't copy automatically. Use the Send button instead."});
+$("#fb-send").addEventListener("click",async()=>{const B=$("#fb-send");B.disabled=true;await sendReport("Signal Path Trainer feedback: "+val("role"),text(),$("#fb-msg"));B.disabled=false});
 })();
 
 
 /* =========================================================
-   REPORT A PROBLEM — header button, dialog, copy or GitHub issue
+   REPORT A PROBLEM — header button, dialog, send by email or copy
    ========================================================= */
 (function(){
 const bar=document.querySelector(".appbar");if(!bar)return;
@@ -7847,7 +7856,7 @@ d.innerHTML=`<form method="dialog" class="fb-body">
  <div class="ctl"><label for="rp-exp">What did you expect to happen? (optional)</label><textarea id="rp-exp" rows="2"></textarea></div>
  <fieldset><legend>How bad is it?</legend><div class="fb-chips"><label><input type="radio" name="rp-sev" value="Stops me using it">Stops me using it</label><label><input type="radio" name="rp-sev" value="Annoying">Annoying</label><label><input type="radio" name="rp-sev" value="Small thing">Small thing</label></div></fieldset>
  <p class="note">The page you're on, your device type and theme are added. Don't include names, passwords or venue details.</p>
- <div class="st-btns"><button type="button" class="btn primary" id="rp-copy">Copy report</button><a class="btn" id="rp-gh" target="_blank" rel="noopener">Send as a GitHub issue ↗</a><button class="btn" value="close">Close</button></div>
+ <div class="st-btns"><button type="button" class="btn primary" id="rp-send">Send report</button><button type="button" class="btn" id="rp-copy">Copy report</button><button class="btn" value="close">Close</button></div>
  <p class="note" id="rp-msg" aria-live="polite"></p></form>`;
 document.body.appendChild(d);
 const $d=s=>d.querySelector(s);
@@ -7856,12 +7865,14 @@ function where(){const v=(typeof curView!=="undefined"&&curView)||"home",sub=win
 function text(){const w=where(),H=document.documentElement,sev=d.querySelector('input[name="rp-sev"]:checked');
   const dev=["dev-iphone","dev-ipad","dev-phone"].find(c=>H.classList.contains(c))||(H.classList.contains("touch")?"touch":"desktop");
   return `Page: ${w.txt} (#${w.v}${w.sub?"/"+w.sub:""})\nHow bad: ${sev?sev.value:"—"}\n\nWhat went wrong:\n${$d("#rp-what").value.trim()||"—"}\n\nExpected:\n${$d("#rp-exp").value.trim()||"—"}\n\n---\nDevice: ${dev}, ${innerWidth}×${innerHeight} · Theme: ${window.THEME?THEME.get():"?"} · Build: ${document.querySelector('meta[name="spt-build"]')?.content||"offline file"}${ERR.length?"\nErrors seen: "+ERR.join(" | "):""}`}
-function upd(){const t=$d("#rp-what").value.trim().slice(0,60);$d("#rp-gh").href="https://github.com/Butters21/SignalPathTrainer/issues/new?labels=bug&title="+encodeURIComponent("Problem: "+(t||where().txt))+"&body="+encodeURIComponent(text())}
+function upd(){}
+$d("#rp-send").addEventListener("click",async()=>{if(!$d("#rp-what").value.trim()){$d("#rp-msg").textContent="Say what went wrong first.";$d("#rp-what").focus();return}
+  const B=$d("#rp-send");B.disabled=true;await sendReport("Signal Path Trainer problem: "+$d("#rp-what").value.trim().slice(0,60),text(),$d("#rp-msg"));B.disabled=false});
 b.addEventListener("click",()=>{$d("#rp-where").textContent="You're on: "+where().txt;$d("#rp-msg").textContent="";upd();d.showModal();$d("#rp-what").focus()});
 d.addEventListener("input",upd);
 $d("#rp-copy").addEventListener("click",async()=>{const t=text();let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}
   if(!ok){const ta=document.createElement("textarea");ta.value=t;d.appendChild(ta);ta.select();try{ok=document.execCommand("copy")}catch(e){}ta.remove()}
-  $d("#rp-msg").textContent=ok?"Copied. Paste it into a message to whoever sent you the link.":"Couldn't copy automatically. Use the GitHub button instead."});
+  $d("#rp-msg").textContent=ok?"Copied. Paste it into a message to whoever sent you the link.":"Couldn't copy automatically. Use the Send button instead."});
 d.addEventListener("click",e=>{if(e.target===d)d.close()});
 d.addEventListener("close",()=>{if(d.returnValue!=="close")return;$d("form").reset()});
 })();
