@@ -6,7 +6,7 @@
 <link rel="apple-touch-icon" href="../icons/icon-180.png">
 <link rel="icon" type="image/png" href="../icons/icon-192.png">
 <meta name="apple-mobile-web-app-title" content="SPT beta">
-<meta name="spt-build" content="20261205-1042-beta">
+<meta name="spt-build" content="20261205-1044-beta">
 <meta name="theme-color" content="#111418">
 <style>[hidden]{display:none!important}body{margin:0}</style>
 </head><body>
@@ -1230,6 +1230,9 @@ footer{margin-top:40px;color:var(--muted);font-size:.8rem;border-top:1px solid v
 .rp-btn:hover{border-color:var(--accent)}.narrow .rp-btn{min-height:44px;min-width:44px}
 .rp-dlg{width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 32px);border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--fg);padding:20px 0 0}
 .rp-dlg::backdrop{background:rgb(0 0 0/.55)}.rp-dlg h2{margin:0}
+
+/* older Safari (< iOS 17.4) ignores writing-mode on range inputs: fall back to its own vertical slider */
+.no-vrange .bd-fd,.no-vrange .mx-fader,.no-vrange .geq input[type=range],.no-vrange .fz input[type=range]{writing-mode:horizontal-tb;direction:ltr;-webkit-appearance:slider-vertical;appearance:slider-vertical}
 </style>
 
 <div class="wrap">
@@ -7863,6 +7866,8 @@ d.addEventListener("click",e=>{if(e.target===d)d.close()});
 d.addEventListener("close",()=>{if(d.returnValue!=="close")return;$d("form").reset()});
 })();
 
+
+(function(){const t=document.createElement("input");t.type="range";t.style.cssText="writing-mode:vertical-lr;position:absolute;visibility:hidden;width:20px;height:100px";document.body.appendChild(t);const r=t.getBoundingClientRect(),ok=getComputedStyle(t).writingMode.startsWith("vertical")&&r.height>r.width;t.remove();if(!ok||/OS (1[0-6]|17_[0-3])[_ ]/.test(navigator.userAgent)&&/AppleWebKit/.test(navigator.userAgent)&&!/Chrome|CriOS/.test(navigator.userAgent))document.documentElement.classList.add("no-vrange")})();
 </script>
 
 <script>
