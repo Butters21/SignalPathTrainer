@@ -42,6 +42,26 @@
  .tblwrap table.stacked td::before{content:attr(data-label);color:var(--muted);font-size:.8rem}
  .tblwrap table.stacked tr>:first-child{display:block;font-weight:600}.tblwrap table.stacked tr>:first-child::before{content:none}
 }
+
+/* ===== fader-cap sliders: every level slider gets a hardware-style fader cap instead of a round dot ===== */
+input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;min-height:28px;cursor:pointer;accent-color:auto}
+input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:#15181c;box-shadow:inset 0 1px 2px rgb(0 0 0/.6),0 0 0 1px color-mix(in srgb,var(--line) 70%,transparent)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:#15181c;box-shadow:inset 0 1px 2px rgb(0 0 0/.6)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:28px;margin-top:-11px;border-radius:3px;border:1px solid #3a3f45;
+ background:linear-gradient(to right,#d9dcdf 0,#f5f6f7 30%,#f5f6f7 42%,#2a2d31 42%,#2a2d31 58%,#f5f6f7 58%,#f5f6f7 70%,#b9bdc2 100%);box-shadow:0 2px 3px rgb(0 0 0/.45)}
+input[type=range]::-moz-range-thumb{width:16px;height:28px;border-radius:3px;border:1px solid #3a3f45;
+ background:linear-gradient(to right,#d9dcdf 0,#f5f6f7 30%,#f5f6f7 42%,#2a2d31 42%,#2a2d31 58%,#f5f6f7 58%,#f5f6f7 70%,#b9bdc2 100%);box-shadow:0 2px 3px rgb(0 0 0/.45)}
+input[type=range]:active::-webkit-slider-thumb{filter:brightness(1.08)}
+/* vertical faders: wide cap, line across, slot runs up and down */
+.bd-fd,.mx-fader,.geq input[type=range],.fz input[type=range],#rg-mf{min-height:0}
+input[type=range].bd-fd::-webkit-slider-runnable-track,input[type=range].mx-fader::-webkit-slider-runnable-track,.geq input[type=range]::-webkit-slider-runnable-track,.fz input[type=range]::-webkit-slider-runnable-track,input[type=range]#rg-mf::-webkit-slider-runnable-track{width:6px;height:100%;margin:0 auto}
+input[type=range].bd-fd::-moz-range-track,input[type=range].mx-fader::-moz-range-track,.geq input[type=range]::-moz-range-track,.fz input[type=range]::-moz-range-track,input[type=range]#rg-mf::-moz-range-track{width:6px;height:100%}
+input[type=range].bd-fd::-webkit-slider-thumb,input[type=range].mx-fader::-webkit-slider-thumb,.geq input[type=range]::-webkit-slider-thumb,.fz input[type=range]::-webkit-slider-thumb,input[type=range]#rg-mf::-webkit-slider-thumb{width:30px;height:16px;margin-top:0;margin-left:-12px;
+ background:linear-gradient(to bottom,#d9dcdf 0,#f5f6f7 30%,#f5f6f7 42%,#2a2d31 42%,#2a2d31 58%,#f5f6f7 58%,#f5f6f7 70%,#b9bdc2 100%)}
+input[type=range].bd-fd::-moz-range-thumb,input[type=range].mx-fader::-moz-range-thumb,.geq input[type=range]::-moz-range-thumb,.fz input[type=range]::-moz-range-thumb,input[type=range]#rg-mf::-moz-range-thumb{width:30px;height:16px;background:linear-gradient(to bottom,#d9dcdf 0,#f5f6f7 30%,#f5f6f7 42%,#2a2d31 42%,#2a2d31 58%,#f5f6f7 58%,#f5f6f7 70%,#b9bdc2 100%)}
+.geq input[type=range]::-webkit-slider-thumb{width:16px;height:10px;margin-left:-5px}
+.geq input[type=range]::-moz-range-thumb{width:16px;height:10px}
 </style>
 </head><body>
 <title>Signal Path Trainer</title>
