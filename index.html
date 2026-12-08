@@ -6,7 +6,7 @@
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-title" content="Signal Path">
-<meta name="spt-build" content="20261205-1056">
+<meta name="spt-build" content="20261208-0653">
 <meta name="theme-color" content="#111418">
 <style>[hidden]{display:none!important}body{margin:0}
 .sf-t,table.dl-info,table.bd-mx{min-width:0!important}.meters{min-width:0!important}.mk-svg{min-width:0!important}
@@ -69,7 +69,7 @@ input[type=range].bd-fd::-moz-range-thumb,input[type=range].mx-fader::-moz-range
 .r2-srcs,.r2-outs{position:relative;padding-top:22px}
 .r2-srcs::before,.r2-outs::before{position:absolute;top:2px;left:4px;font-family:var(--display);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:#8b939c}
 .r2-srcs::before{content:"Upstage"}.r2-srcs::before,.r2-outs::before{background:#1b1f24;padding:0 6px;z-index:2;border-radius:3px}
-.r2-outs::before{content:"Downstage · wedges along the stage edge, PA either side"}
+.r2-outs::before{content:"Downstage · wedges along the stage edge"}
 #si-kick{outline:2px dashed #7a6d52;outline-offset:7px;box-shadow:0 0 0 7px rgb(122 109 82/.14)}
 #si-kick::after{content:"Drum riser";position:absolute;right:6px;top:-26px;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:#b3a27c}
 .r2-out .wk,.r2-out{border-bottom-width:3px}
@@ -81,6 +81,17 @@ input[type=range].bd-fd::-moz-range-thumb,input[type=range].mx-fader::-moz-range
 }
 @media(max-width:699px){#si-keys{order:1}#si-kick{order:2}#si-bass{order:3}#si-v2{order:4}#si-v1{order:5}#si-play{order:6}#si-w1{order:1}#si-w0{order:2}#si-pa{order:3}
   .r2-outs::before{content:"Downstage"}}
+
+/* small fixes from the self-test */
+#in-form>*,.panel.tool>*{min-width:0}#in-form select,#in-form input,#in-form textarea{max-width:100%;min-width:0;box-sizing:border-box}.wide{max-width:100%;box-sizing:border-box}
+:root.is-light .ctl label .mono,:root.is-light .lnk{color:#8f3f08}
+
+/* review fixes */
+.subfoot .sf-t{white-space:normal!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-align:left;line-height:1.2}
+@media(max-width:699px){#si-kick::after{content:none}}
+.r2-src .plug::before{content:"";position:absolute;inset:-14px;border-radius:50%}
+@media(max-width:760px){.plx-svg text{font-size:19px}}
+:root.is-light .yourdesk .label{color:#1b4f80}:root.is-light .yourdesk .yd-t b,:root.is-light .yourdesk .note{color:#4b5058}
 </style>
 </head><body>
 <title>Signal Path Trainer</title>
@@ -6461,11 +6472,11 @@ const PL=[
  <path d="M96 101 L414 99" stroke="#e8e4da" stroke-width=".6"/><path d="M96 104 L414 102" stroke="#e8e4da" stroke-width=".6"/><path d="M96 107 L414 105" stroke="#e8e4da" stroke-width=".6"/><path d="M96 110 L414 108" stroke="#e8e4da" stroke-width=".6"/><path d="M96 113 L414 111" stroke="#e8e4da" stroke-width=".6"/><path d="M96 116 L414 114" stroke="#e8e4da" stroke-width=".6"/>${plMic(222,62,-73,"sdc",.9)}<path class="pl-ax" d="M222 62 L212 96"/><text class="tl" x="250" y="52">15–20 cm, at the neck joint</text>
  <path class="cable" d="M71 132 C40 150 40 190 90 190 H140"/><rect x="140" y="178" width="42" height="22" rx="3" fill="url(#plSilver)" stroke="#55595e"/><text class="tl" x="190" y="195">DI box</text>`},
  {id:"oh",t:"Overheads",how:"A pair of condensers 60–100 cm above the kit, either side, the same distance from the snare so it stays in the centre of the image.",watch:"Unequal distances to the snare cause phase problems when the two are mixed. Too low and the cymbals dominate.",
-  svg:`${PLD}${plStand(26,204,18,110,14)}${plStand(434,204,18,250,14)}
+  svg:`${PLD}${plStand(26,204,18,70,14)}${plStand(434,204,18,210,14)}
  ${plCym(72,116,42,5)}${plCym(300,104,48,5)}<path d="M72 120 V202 M300 108 V202" stroke="#a3a9af" stroke-width="3"/>
  ${plDrum(232,140,62,52,3)}${plDrum(110,142,60,22,3)}<circle cx="180" cy="168" r="34" fill="url(#plHead)" stroke="#a3a9af" stroke-width="5"/>
- ${plMic(110,60,-90,"sdc",.7)}${plMic(250,60,-90,"sdc",.7)}<path class="pl-ax" d="M110 60 L140 140 L250 60"/>
- <text class="tl" x="38" y="38">OH left</text><text class="tl" x="262" y="38">OH right</text><text class="ps2" x="190" y="96">equal distance to the snare</text>`},
+ ${plMic(70,60,-90,"sdc",.7)}${plMic(210,60,-90,"sdc",.7)}<path class="pl-ax" d="M70 60 L140 140 L210 60"/>
+ <text class="tl" x="80" y="38">OH left</text><text class="tl" x="220" y="38">OH right</text><text class="ps2" x="140" y="200">equal distance to the snare</text>`},
  {id:"hat",t:"Hi-hat",how:"A small condenser 10–15 cm above the top cymbal, pointing down, over the half away from the drummer.",watch:"Right at the edge catches the puff of air as the hats close. Keep it clear of the drummer's sticks.",
   svg:`${PLD}${plStand(392,204,20,232,16)}<path d="M180 148 V204" stroke="#a3a9af" stroke-width="4"/><path d="M180 120 V108" stroke="#a3a9af" stroke-width="2.5"/>
  ${plCym(180,142,112,9)}${plCym(180,130,112,9)}${plMic(232,70,-90,"sdc",.8)}
@@ -7939,7 +7950,7 @@ if(curView)markSeen(curView);
 window.SPT_MAIL="j.butters.rec@gmail.com";
 const RQ="spt-report-queue";
 async function postReport(subject,text){try{const r=await fetch("https://formsubmit.co/ajax/"+SPT_MAIL,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:subject,_captcha:"false",_template:"box",message:text})});
-  const j=await r.json().catch(()=>({}));return r.ok&&(String(j.success)!=="false"||/activat/i.test(j.message||""))}catch(e){return false}}
+  const j=await r.json().catch(()=>({}));return r.ok&&String(j.success)!=="false"}catch(e){return false}}
 window.sendReport=async(subject,text,msgEl)=>{msgEl.textContent="Sending…";
   if(await postReport(subject,text)){msgEl.textContent="Sent. Thank you!";return true}
   const q=store.get(RQ,[]);q.push({subject,text});store.set(RQ,q.slice(-20));
@@ -7963,7 +7974,7 @@ F.addEventListener("input",upd);F.addEventListener("toggle",upd);upd();
 $("#fb-copy").addEventListener("click",async()=>{const t=text();let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}
   if(!ok){const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{ok=document.execCommand("copy")}catch(e){}ta.remove()}
   $("#fb-msg").textContent=ok?"Copied. Paste it into a message to whoever sent you the link.":"Couldn't copy automatically. Use the Send button instead."});
-$("#fb-send").addEventListener("click",async()=>{const B=$("#fb-send");B.disabled=true;await sendReport("Signal Path Trainer feedback: "+val("role"),text(),$("#fb-msg"));B.disabled=false});
+$("#fb-send").addEventListener("click",async()=>{const B=$("#fb-send");if(B.disabled)return;if(!F.querySelector("input:checked")&&!$("#fb-bad").value.trim()&&!$("#fb-want").value.trim()){$("#fb-msg").textContent="Answer at least one question first.";return}B.disabled=true;const ok=await sendReport("Signal Path Trainer feedback: "+val("role"),text(),$("#fb-msg"));F.querySelectorAll("input").forEach(i=>i.checked=false);$("#fb-bad").value="";$("#fb-want").value="";setTimeout(()=>B.disabled=false,3000)});
 })();
 
 
@@ -7983,19 +7994,19 @@ d.innerHTML=`<form method="dialog" class="fb-body">
  <div class="ctl"><label for="rp-exp">What did you expect to happen? (optional)</label><textarea id="rp-exp" rows="2"></textarea></div>
  <fieldset><legend>How bad is it?</legend><div class="fb-chips"><label><input type="radio" name="rp-sev" value="Stops me using it">Stops me using it</label><label><input type="radio" name="rp-sev" value="Annoying">Annoying</label><label><input type="radio" name="rp-sev" value="Small thing">Small thing</label></div></fieldset>
  <p class="note">The page you're on, your device type and theme are added. Don't include names, passwords or venue details.</p>
- <div class="st-btns"><button type="button" class="btn primary" id="rp-send">Send report</button><button type="button" class="btn" id="rp-copy">Copy report</button><button class="btn" value="close">Close</button></div>
- <p class="note" id="rp-msg" aria-live="polite"></p></form>`;
+ <p class="note" id="rp-msg" aria-live="polite"></p><div class="st-btns"><button type="button" class="btn primary" id="rp-send">Send report</button><button type="button" class="btn" id="rp-copy">Copy report</button><button class="btn" value="close">Close</button></div>
+ </form>`;
 document.body.appendChild(d);
 const $d=s=>d.querySelector(s);
 function where(){const v=(typeof curView!=="undefined"&&curView)||"home",sub=window.SUBNOW&&SUBNOW[v]?SUBNOW[v]():"",it=sub&&SUBNAV[v]?SUBNAV[v].flatMap(z=>z.items).find(i=>i.id===sub):null;
-  return {v,sub,txt:(NAMES_V[v]||v)+(it?" › "+it.t:"")}}
+  return {v,sub,txt:(NAMES_V[v]||(v==="home"?"Home":v))+(it?" › "+it.t:"")}}
 function text(){const w=where(),H=document.documentElement,sev=d.querySelector('input[name="rp-sev"]:checked');
   const dev=["dev-iphone","dev-ipad","dev-phone"].find(c=>H.classList.contains(c))||(H.classList.contains("touch")?"touch":"desktop");
   return `Page: ${w.txt} (#${w.v}${w.sub?"/"+w.sub:""})\nHow bad: ${sev?sev.value:"—"}\n\nWhat went wrong:\n${$d("#rp-what").value.trim()||"—"}\n\nExpected:\n${$d("#rp-exp").value.trim()||"—"}\n\n---\nDevice: ${dev}, ${innerWidth}×${innerHeight} · Theme: ${window.THEME?THEME.get():"?"} · Build: ${document.querySelector('meta[name="spt-build"]')?.content||"offline file"}${ERR.length?"\nErrors seen: "+ERR.join(" | "):""}`}
 function upd(){}
 $d("#rp-send").addEventListener("click",async()=>{if(!$d("#rp-what").value.trim()){$d("#rp-msg").textContent="Say what went wrong first.";$d("#rp-what").focus();return}
-  const B=$d("#rp-send");B.disabled=true;await sendReport("Signal Path Trainer problem: "+$d("#rp-what").value.trim().slice(0,60),text(),$d("#rp-msg"));B.disabled=false});
-b.addEventListener("click",()=>{$d("#rp-where").textContent="You're on: "+where().txt;$d("#rp-msg").textContent="";upd();d.showModal();$d("#rp-what").focus()});
+  const B=$d("#rp-send");if(B.disabled)return;B.disabled=true;await sendReport("Signal Path Trainer problem: "+$d("#rp-what").value.trim().slice(0,60),text(),$d("#rp-msg"));$d("#rp-msg").scrollIntoView({block:"nearest"});$d("form").reset();setTimeout(()=>{if(d.open)d.close();B.disabled=false},2200)});
+b.addEventListener("click",()=>{$d("#rp-where").textContent="You're on: "+where().txt;$d("#rp-msg").textContent="";$d("#rp-send").disabled=false;upd();d.showModal();$d("#rp-what").focus()});
 d.addEventListener("input",upd);
 $d("#rp-copy").addEventListener("click",async()=>{const t=text();let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}
   if(!ok){const ta=document.createElement("textarea");ta.value=t;d.appendChild(ta);ta.select();try{ok=document.execCommand("copy")}catch(e){}ta.remove()}

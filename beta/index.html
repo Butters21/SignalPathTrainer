@@ -6,9 +6,93 @@
 <link rel="apple-touch-icon" href="../icons/icon-180.png">
 <link rel="icon" type="image/png" href="../icons/icon-192.png">
 <meta name="apple-mobile-web-app-title" content="SPT beta">
-<meta name="spt-build" content="20261205-1056-beta">
+<meta name="spt-build" content="20261208-0653-beta">
 <meta name="theme-color" content="#111418">
-<style>[hidden]{display:none!important}body{margin:0}</style>
+<style>[hidden]{display:none!important}body{margin:0}
+.sf-t,table.dl-info,table.bd-mx{min-width:0!important}.meters{min-width:0!important}.mk-svg{min-width:0!important}
+.rta{min-width:0!important;grid-template-columns:repeat(31,minmax(0,1fr))}.geq{min-width:0!important}
+@media (max-width:720px){.mx-desk{grid-template-columns:repeat(4,minmax(0,1fr))!important}.rta,.geq{gap:1px}}
+@media (max-width:420px){.ld-row{grid-template-columns:minmax(0,1fr) 72px 60px}}
+@media (max-width:600px){.meters{grid-template-columns:28px repeat(6,minmax(0,1fr))!important;gap:4px!important}.mcol{min-width:0}.mcol .nm{font-size:.68rem;overflow-wrap:anywhere}}
+.rta{grid-template-columns:repeat(31,minmax(0,1fr))!important}
+@media (max-width:720px){.mx-ch{min-width:0!important}}
+.seg{flex-wrap:wrap}
+.tblwrap td,.tblwrap th{overflow-wrap:anywhere}
+@media (max-width:900px){.tblwrap table{table-layout:fixed;width:100%}.geq,.rta{gap:1px!important}}
+.ld-row input{min-width:0;width:100%;box-sizing:border-box}
+@media (max-width:380px){.view li,.view dd,.view h3,.view p{overflow-wrap:anywhere}.conn,.keyed2{min-width:0}.keyed2.cols{columns:1!important}}
+@media (max-width:820px){.mx-desk{grid-template-columns:repeat(4,minmax(0,1fr))!important}.mx-ch{min-width:0!important;grid-template-columns:minmax(0,1fr)!important}}
+@media (max-width:700px){.geq{grid-template-columns:repeat(16,minmax(0,1fr))!important;row-gap:14px!important}.geq input{min-width:0}}
+@media (max-width:380px){.view{overflow-wrap:break-word}.view .grid2>*,.view .grid3>*,.view [class*=grid]>*{min-width:0}.conn,.conn2{max-width:100%;box-sizing:border-box}.ld-row{grid-template-columns:minmax(0,1fr) 64px 52px;gap:4px}}
+@media (max-width:420px){.ld-row{grid-template-columns:minmax(0,1fr) 64px 52px!important;gap:4px!important}.geq{column-gap:0!important}}
+@media (max-width:600px){.tblwrap table.stacked *{white-space:normal!important;max-width:100%}}
+@media (max-width:900px){.geq>*{min-width:0;overflow:hidden}.geq input{width:100%!important;max-width:18px}}
+#chain .zone,#chain .znodes>*{min-width:0}#chain .node{max-width:100%}
+/* ===== fit to the window: no sideways scrolling on Learn pages ===== */
+.svgwrap svg{min-width:0!important}.svgwrap .dg{min-width:0!important}
+@media (max-width:900px){#chain .cmap{min-width:0;grid-template-columns:1fr 1fr}.znodes{flex-wrap:wrap;gap:6px}}
+@media (max-width:560px){#chain .cmap{grid-template-columns:1fr}#chain .znodes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:10px}#chain .znodes::before{display:none}}
+.meters{min-width:0}@media (max-width:480px){.meters{grid-template-columns:28px repeat(6,minmax(0,1fr));gap:4px}}
+@media (max-width:720px){.mx-desk{grid-template-columns:repeat(4,minmax(0,1fr));overflow-x:visible}}
+@media (max-width:600px){
+ .tblwrap table.stacked,.tblwrap table.stacked tbody,.tblwrap table.stacked tr,.tblwrap table.stacked td,.tblwrap table.stacked th{display:block;width:auto}
+ .tblwrap table.stacked thead{display:none}
+ .tblwrap table.stacked tr{border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin:0 0 8px}
+ .tblwrap table.stacked td,.tblwrap table.stacked tbody th{border:0;padding:3px 0;display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);gap:8px;text-align:left}
+ .tblwrap table.stacked td::before{content:attr(data-label);color:var(--muted);font-size:.8rem}
+ .tblwrap table.stacked tr>:first-child{display:block;font-weight:600}.tblwrap table.stacked tr>:first-child::before{content:none}
+}
+
+/* ===== fader-cap sliders: every level slider gets a hardware-style fader cap instead of a round dot ===== */
+input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;min-height:28px;cursor:pointer;accent-color:auto}
+input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:#15181c;box-shadow:inset 0 1px 2px rgb(0 0 0/.6),0 0 0 1px color-mix(in srgb,var(--line) 70%,transparent)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:#15181c;box-shadow:inset 0 1px 2px rgb(0 0 0/.6)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:28px;margin-top:-11px;border-radius:3px;border:1px solid #3a3f45;
+ background:linear-gradient(to right,#d9dcdf 0,#f5f6f7 30%,#f5f6f7 42%,#2a2d31 42%,#2a2d31 58%,#f5f6f7 58%,#f5f6f7 70%,#b9bdc2 100%);box-shadow:0 2px 3px rgb(0 0 0/.45)}
+input[type=range]::-moz-range-thumb{width:16px;height:28px;border-radius:3px;border:1px solid #3a3f45;
+ background:linear-gradient(to right,#d9dcdf 0,#f5f6f7 30%,#f5f6f7 42%,#2a2d31 42%,#2a2d31 58%,#f5f6f7 58%,#f5f6f7 70%,#b9bdc2 100%);box-shadow:0 2px 3px rgb(0 0 0/.45)}
+input[type=range]:active::-webkit-slider-thumb{filter:brightness(1.08)}
+/* vertical faders: wide cap, line across, slot runs up and down */
+.bd-fd,.mx-fader,.geq input[type=range],.fz input[type=range],#rg-mf{min-height:0}
+input[type=range].bd-fd::-webkit-slider-runnable-track,input[type=range].mx-fader::-webkit-slider-runnable-track,.geq input[type=range]::-webkit-slider-runnable-track,.fz input[type=range]::-webkit-slider-runnable-track,input[type=range]#rg-mf::-webkit-slider-runnable-track{width:6px;height:100%;margin:0 auto}
+input[type=range].bd-fd::-moz-range-track,input[type=range].mx-fader::-moz-range-track,.geq input[type=range]::-moz-range-track,.fz input[type=range]::-moz-range-track,input[type=range]#rg-mf::-moz-range-track{width:6px;height:100%}
+input[type=range].bd-fd::-webkit-slider-thumb,input[type=range].mx-fader::-webkit-slider-thumb,.geq input[type=range]::-webkit-slider-thumb,.fz input[type=range]::-webkit-slider-thumb,input[type=range]#rg-mf::-webkit-slider-thumb{width:30px;height:16px;margin-top:0;margin-left:-12px;
+ background:linear-gradient(to bottom,#d9dcdf 0,#f5f6f7 30%,#f5f6f7 42%,#2a2d31 42%,#2a2d31 58%,#f5f6f7 58%,#f5f6f7 70%,#b9bdc2 100%)}
+input[type=range].bd-fd::-moz-range-thumb,input[type=range].mx-fader::-moz-range-thumb,.geq input[type=range]::-moz-range-thumb,.fz input[type=range]::-moz-range-thumb,input[type=range]#rg-mf::-moz-range-thumb{width:30px;height:16px;background:linear-gradient(to bottom,#d9dcdf 0,#f5f6f7 30%,#f5f6f7 42%,#2a2d31 42%,#2a2d31 58%,#f5f6f7 58%,#f5f6f7 70%,#b9bdc2 100%)}
+.geq input[type=range]::-webkit-slider-thumb{width:16px;height:10px;margin-left:-5px}
+.geq input[type=range]::-moz-range-thumb{width:16px;height:10px}
+
+/* ===== rig stage drawn as a stage plan (top-down), like Learn > Monitors > Stage plan ===== */
+.r2-stage{background:repeating-linear-gradient(90deg,rgb(255 255 255/.03) 0 1px,transparent 1px 72px),linear-gradient(#1d2127,#191c21);border:1px solid #3a414b;border-radius:10px;padding:8px 6px 52px!important}
+.r2-stage::after{content:"▼  AUDIENCE · FOH is out here  ▼";position:absolute;left:0;right:0;bottom:0;height:40px;display:grid;place-items:center;border-top:4px solid #d9661f;border-radius:0 0 10px 10px;background:#15181c;color:#9da4ac;font-family:var(--display);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;z-index:0}
+.r2-srcs,.r2-outs{position:relative;padding-top:22px}
+.r2-srcs::before,.r2-outs::before{position:absolute;top:2px;left:4px;font-family:var(--display);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:#8b939c}
+.r2-srcs::before{content:"Upstage"}.r2-srcs::before,.r2-outs::before{background:#1b1f24;padding:0 6px;z-index:2;border-radius:3px}
+.r2-outs::before{content:"Downstage · wedges along the stage edge"}
+#si-kick{outline:2px dashed #7a6d52;outline-offset:7px;box-shadow:0 0 0 7px rgb(122 109 82/.14)}
+#si-kick::after{content:"Drum riser";position:absolute;right:6px;top:-26px;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:#b3a27c}
+.r2-out .wk,.r2-out{border-bottom-width:3px}
+#si-w0,#si-w1{border-bottom-color:#d9661f}
+@media(min-width:700px){
+  #si-keys{grid-area:1/1}#si-kick{grid-area:1/2}#si-bass{grid-area:1/3}
+  #si-v2{grid-area:2/1}#si-v1{grid-area:2/2}#si-play{grid-area:2/3}
+  #si-w1{grid-area:1/1}#si-w0{grid-area:1/2}#si-pa{grid-area:1/3}
+}
+@media(max-width:699px){#si-keys{order:1}#si-kick{order:2}#si-bass{order:3}#si-v2{order:4}#si-v1{order:5}#si-play{order:6}#si-w1{order:1}#si-w0{order:2}#si-pa{order:3}
+  .r2-outs::before{content:"Downstage"}}
+
+/* small fixes from the self-test */
+#in-form>*,.panel.tool>*{min-width:0}#in-form select,#in-form input,#in-form textarea{max-width:100%;min-width:0;box-sizing:border-box}.wide{max-width:100%;box-sizing:border-box}
+:root.is-light .ctl label .mono,:root.is-light .lnk{color:#8f3f08}
+
+/* review fixes */
+.subfoot .sf-t{white-space:normal!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-align:left;line-height:1.2}
+@media(max-width:699px){#si-kick::after{content:none}}
+.r2-src .plug::before{content:"";position:absolute;inset:-14px;border-radius:50%}
+@media(max-width:760px){.plx-svg text{font-size:19px}}
+:root.is-light .yourdesk .label{color:#1b4f80}:root.is-light .yourdesk .yd-t b,:root.is-light .yourdesk .note{color:#4b5058}
+</style>
 </head><body>
 <title>Signal Path Trainer</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -177,7 +261,7 @@ td:first-child{font-weight:600;white-space:nowrap}
 
 /* ---- glossary ---- */
 .search{background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:9px 12px;width:100%;max-width:420px;color:var(--fg);font:inherit}
-.gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:12px}
 .term{background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:12px 14px}
 .term dt{font-family:var(--display);font-weight:600;font-size:1rem;color:var(--accent)}
 .term dd{margin:4px 0 0;font-size:.9rem}
@@ -338,11 +422,11 @@ table.dl-info{border-collapse:collapse;width:100%;min-width:620px}.dl-info th,.d
 .mk-svg .mkn{fill:#1b1408;font-weight:800;font-size:15px}.mk-svg .mkcup{fill:#d9b45a}.mk-svg .mkshell{fill:#59636e;stroke:#7b8794;stroke-width:2}.mk-svg .mkins{fill:#1d2228}
 .mk-tbl{width:100%;border-collapse:collapse}.mk-tbl th,.mk-tbl td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
 /* ---- quizzes ---- */
-.qz-modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.qz-modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px}
 .qz-mode,.qz-topic{display:grid;gap:4px;text-align:left;padding:14px 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--fg);cursor:pointer;font:inherit;position:relative;overflow:hidden}
 .qz-mode b,.qz-topic b{font-family:var(--display);font-size:1.05rem}.qz-mode span,.qz-topic span{color:var(--muted);font-size:.85rem}.qz-mode:hover,.qz-topic:hover{border-color:var(--accent)}.qz-mode:disabled{opacity:.5;cursor:default}
 .qz-mode:first-child{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--panel2))}
-.qz-topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}.qz-topic i{position:absolute;left:0;bottom:0;height:3px;background:var(--ok)}
+.qz-topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:8px}.qz-topic i{position:absolute;left:0;bottom:0;height:3px;background:var(--ok)}
 .qz-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.qz-prog{font-family:var(--mono);color:var(--muted);margin-left:auto}.qz-score{font-family:var(--mono)}
 .qz-track{height:4px;background:var(--meter-off);border-radius:2px;margin:10px 0 14px;overflow:hidden}.qz-track i{display:block;height:100%;background:var(--accent)}
 .qz-card{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:16px}.qz-card h3{margin:4px 0 12px;font-size:1.15rem;line-height:1.35}
@@ -394,15 +478,15 @@ nav.secnav{position:static;z-index:auto;margin-bottom:0;padding-block:14px;borde
 .btn.danger{background:#b8322b;border-color:#b8322b}.pop .dh{color:#ff8a82}
 .narrow .pmap{display:none}
 .sf-t{border-collapse:collapse;width:100%;min-width:560px;margin:10px 0}.sf-t th,.sf-t td{border:1px solid var(--line);padding:7px 9px;text-align:left;font-size:.88rem;vertical-align:top}.sf-t th{background:var(--panel2)}
-.sf-calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0}.sf-calc select{width:100%}
+.sf-calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px;margin:12px 0}.sf-calc select{width:100%}
 .sf-row{display:grid;grid-template-columns:64px 1fr 52px auto;gap:10px;align-items:center;margin:8px 0}.sf-bar{position:relative;height:14px;background:var(--panel2);border-radius:7px;overflow:hidden}.sf-bar i{position:absolute;inset:0 auto 0 0;border-radius:7px}.sf-bar i.ok{background:var(--ok)}.sf-bar i.warn{background:var(--warn)}.sf-bar i.bad{background:var(--bad)}.sf-bar b{position:absolute;top:0;bottom:0;width:2px;background:var(--fg)}
 .sf-verdict{font-weight:700;padding:8px 12px;border-radius:6px;border:1px solid var(--line)}.sf-verdict.ok{color:var(--ok)}.sf-verdict.warn{color:var(--warn)}.sf-verdict.bad{color:#ff8a82}:root.is-light .sf-verdict.bad{color:var(--bad)}
 .ld-items{display:grid;gap:6px;max-width:560px}.ld-row{display:grid;grid-template-columns:1fr 100px 80px;gap:8px;align-items:center}.ld-h{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.ld-row input{width:100%}
 @media(max-width:520px){.sf-row{grid-template-columns:52px 1fr 44px}.sf-row .note{grid-column:1/-1}}
-.eq-shapes{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin:12px 0}.eq-shape{margin:0;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px}.eq-shape svg{width:100%;height:auto;display:block}.eq-shape figcaption{display:grid;gap:3px;font-size:.84rem}.eq-shape figcaption span{color:var(--muted)}
+.eq-shapes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(170px,100%),1fr));gap:10px;margin:12px 0}.eq-shape{margin:0;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px}.eq-shape svg{width:100%;height:auto;display:block}.eq-shape figcaption{display:grid;gap:3px;font-size:.84rem}.eq-shape figcaption span{color:var(--muted)}
 .eq-seg{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;border:0;overflow:visible}.eq-seg button{border:1px solid var(--line)!important;border-radius:6px}.svgwrap svg.eq-svg{min-width:0!important}.narrow .eq-svg .axt{font-size:26px}.narrow .eq-svg .axn{display:none}.narrow .eq-h text{font-size:28px}.eq-svg{touch-action:none}.eq-bg{fill:var(--bg);stroke:var(--line)}.ax2.z{stroke:var(--muted)}.eq-curve{fill:none;stroke:var(--accent);stroke-width:3}.eq-curve.byp{stroke-dasharray:6 6;opacity:.5}.eq-spec{fill:color-mix(in srgb,#6fb3ff 22%,transparent);stroke:none}
 .eq-h{cursor:grab}.eq-h text{font:700 13px system-ui;fill:#111;text-anchor:middle;pointer-events:none}.eq-h circle{stroke:#111;stroke-width:2}
-.eq-bands{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:12px}.eq-band{border:1px solid var(--line);border-top:3px solid var(--bc);border-radius:8px;padding:8px 10px;margin:0;display:grid;gap:6px}.eq-band legend{font-weight:700;font-size:.86rem;padding:0 4px}.eq-band .sw{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--bc);margin-right:6px}
+.eq-bands{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:10px;margin-top:12px}.eq-band{border:1px solid var(--line);border-top:3px solid var(--bc);border-radius:8px;padding:8px 10px;margin:0;display:grid;gap:6px}.eq-band legend{font-weight:700;font-size:.86rem;padding:0 4px}.eq-band .sw{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--bc);margin-right:6px}
 .eq-rg{fill:var(--panel2)}.eq-rg.alt{fill:var(--panel)}.eq-rgt{font-size:11px;fill:var(--muted);text-anchor:middle}.eq-row{cursor:pointer}.eq-rowbg{fill:transparent}.eq-row:hover .eq-rowbg,.eq-row.on .eq-rowbg{fill:color-mix(in srgb,var(--accent) 12%,transparent)}.eq-row:focus{outline:none}.eq-row:focus-visible .eq-rowbg{stroke:var(--accent)}
 .eq-rn{font-size:13px;fill:var(--fg);text-anchor:end}.eq-fund{fill:var(--accent)}.eq-harm{fill:color-mix(in srgb,var(--accent) 35%,transparent)}.eq-chart .axt{font-size:11px}
 .eq-inst{margin-top:10px;border:1px solid var(--line);border-radius:8px;padding:10px 14px}.eq-zl{list-style:none;padding:0;margin:8px 0 12px;display:grid;gap:6px}.eq-zl li{display:grid;grid-template-columns:130px 1fr auto;gap:10px;align-items:baseline;border-left:4px solid var(--muted);padding-left:10px}.eq-zl li.cut{border-color:#ff8a82}.eq-zl li.boost{border-color:var(--ok)}.eq-zl li.either{border-color:var(--warn)}.eq-zl em{font-size:.78rem;color:var(--muted)}
@@ -413,7 +497,7 @@ nav.secnav{position:static;z-index:auto;margin-bottom:0;padding-block:14px;borde
 .dy-meters{display:grid;gap:6px}.dy-m{display:grid;grid-template-columns:36px 1fr 44px;gap:8px;align-items:center;font-size:.8rem}.dy-m>div{height:12px;background:var(--panel2);border-radius:6px;overflow:hidden;position:relative}.dy-m i{position:absolute;inset:0 auto 0 0;background:#6fb3ff;transition:width .05s}.dy-m i.o2{background:var(--accent)}.dy-m .gr i{left:auto;right:0;background:#ff8a82}
 .dy-hist{width:100%;height:110px;background:var(--bg);border:1px solid var(--line);border-radius:6px;margin-top:8px}.dy-hin{fill:none;stroke:#6fb3ff;stroke-width:2;vector-effect:non-scaling-stroke}.dy-hout{fill:none;stroke:var(--accent);stroke-width:2;vector-effect:non-scaling-stroke}
 .dy-k{display:inline-block;width:14px;height:3px;vertical-align:middle;margin:0 4px 0 8px}.dy-k.in{background:#6fb3ff}.dy-k.o2{background:var(--accent)}
-.dy-ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:10px}.dy-ctl .note{margin:0;font-size:.74rem}.dy-env{fill:color-mix(in srgb,#6fb3ff 40%,transparent)}.dy-gate{fill:none;stroke:var(--ok);stroke-width:2}
+.dy-ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:10px;margin-top:10px}.dy-ctl .note{margin:0;font-size:.74rem}.dy-env{fill:color-mix(in srgb,#6fb3ff 40%,transparent)}.dy-gate{fill:none;stroke:var(--ok);stroke-width:2}
 .mx-desk{display:grid;grid-template-columns:repeat(8,minmax(78px,1fr));gap:6px;overflow-x:auto;padding:8px 2px;margin-top:8px}.mx-ch{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 6px;display:grid;gap:4px;justify-items:stretch;align-content:start;min-width:78px}
 .mx-n{font-weight:700;font-size:.82rem;text-align:center}.mx-pl{font-size:.7rem;color:var(--muted)}.mx-pan{width:100%}.mx-sp{height:14px}.mx-btns{display:flex;gap:4px;justify-content:center}.mx-btns button{width:32px;height:28px;border-radius:5px;border:1px solid var(--line);background:var(--panel);color:var(--fg);font-weight:700}.mx-mute[aria-pressed="true"]{background:var(--bad);color:#fff}.mx-solo[aria-pressed="true"]{background:var(--warn);color:#111}
 .mx-fw{height:170px;display:flex;justify-content:center;align-items:center}.mx-fader{writing-mode:vertical-lr;direction:rtl;height:160px;width:28px}.mx-fv{text-align:center;font-size:.78rem}
@@ -438,7 +522,7 @@ body.rig-focus .wrap{max-width:none;padding-top:8px}
 #v-desk .strip2{min-width:0}#v-desk .strip2 .dbtn{flex:1 1 0;min-width:0;padding:4px 2px;overflow:hidden;text-overflow:clip}#v-desk .strip2 .selrow{flex-wrap:wrap;gap:2px}#v-desk .strip2 .knobs2{gap:4px 0}#v-desk .strip2 select{max-width:58px}
 #v-desk .r2-right .console{grid-template-columns:repeat(6,minmax(84px,1fr)) minmax(118px,1.1fr);min-width:660px}
 .r2-start{display:grid;grid-template-columns:minmax(220px,1fr) 2fr;gap:16px;align-items:center}@media(max-width:800px){.r2-start{grid-template-columns:1fr}}
-.r2-start h3{margin:2px 0 4px}.r2-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.r2-start h3{margin:2px 0 4px}.r2-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:10px}
 .r2-card{display:grid;gap:4px;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:12px 14px;color:var(--fg);cursor:pointer;font:inherit}
 .r2-card b{font-size:1rem}.r2-card span{font-size:.84rem;color:var(--muted)}.r2-card:hover,.r2-card:focus-visible{border-color:var(--accent)}.r2-card.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 /* stage */
@@ -563,7 +647,7 @@ table.cmp th.sel{color:var(--accent)}
 .result{border-left:4px solid var(--ok);padding:12px 14px;background:var(--panel2);border-radius:0 5px 5px 0}
 
 /* ---- control & network ---- */
-.proto{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.proto{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px}
 .code{font-family:var(--mono);font-size:.8rem;background:var(--meter-off);border-radius:4px;padding:10px 12px;white-space:pre;overflow-x:auto;margin-top:8px}
 svg .ln.ltc{stroke:var(--warn);stroke-dasharray:7 4}
 svg .ln.midi{stroke:#d08bd8;stroke-dasharray:2 4;stroke-width:2.5}
@@ -589,7 +673,7 @@ svg .ln.usb{stroke:var(--muted);stroke-dasharray:4 3}
 .sect li{margin-bottom:4px}
 .box2{background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:14px;margin-top:18px}
 .box2 > h3{color:var(--fg);margin-bottom:8px}
-.pins{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:10px 0}
+.pins{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr));gap:8px;margin:10px 0}
 .pin{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px;align-items:center;font-size:.85rem}
 .pin b{font-family:var(--mono);width:22px;text-align:center}
 .pin select{padding:5px}
@@ -651,7 +735,7 @@ table.pgrid th:first-child,table.pgrid td:first-child{width:150px}
 .pgrid button.bad{background:var(--bad);color:#fff}
 .copybox{width:100%;margin-top:8px;height:120px;background:var(--meter-off);color:var(--fg);font-family:var(--mono);border:1px solid var(--line)}
 /* ---- cables ---- */
-.conn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.conn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:14px}
 .conn{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px;display:grid;gap:8px;align-content:start}
 .conn svg{width:100%;max-width:240px;height:90px;display:block;overflow:visible}
 .conn h3{font-size:1.05rem}
@@ -812,7 +896,7 @@ svg .led.lit{fill:var(--ok);stroke:var(--ok)}
 .tool input.wide,input.wide,textarea.wide{width:100%;font-family:var(--body);background:var(--panel2);border:1px solid var(--line);border-radius:4px;color:var(--fg);padding:8px 10px;font:inherit;resize:vertical}
 textarea.mono{font-family:var(--mono);font-size:.8rem}
 .tool .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.fault-pick{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 14px;max-height:none}
+.fault-pick{grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:6px 14px;max-height:none}
 .fault-pick label{font-size:.85rem;background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:6px 8px}
 .fault-pick label:has(input:checked){border-color:var(--accent)}
 .fault-pick .fg{font-family:var(--mono);font-size:.62rem;color:var(--muted);display:block}
@@ -1011,7 +1095,7 @@ dl.pgrid dd{margin:2px 0 0;font-family:var(--mono);font-size:.95rem;font-variant
 .keyed li::marker{font-family:var(--mono);color:var(--accent);font-weight:700}
 .keyed2{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .keyed2 li{font-size:.92rem}
-.keyed2.cols{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px 22px}
+.keyed2.cols{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:10px 22px}
 /* patch */
 .dg .sbox2{fill:var(--panel2);stroke:var(--lane-mon)}.dg .dpatch{fill:var(--panel2);stroke:var(--accent)}
 .dg .snake2{stroke:var(--lane-mon);stroke-width:12;stroke-linecap:round;opacity:.55}
@@ -1065,6 +1149,8 @@ dl.pgrid dd{margin:2px 0 0;font-family:var(--mono);font-size:.95rem;font-variant
 /* ---- section navigator & subpages ---- */
 .secnav{padding:14px 16px}
 .secnav .cmap{min-width:0}
+/* section maps wrap onto more rows instead of scrolling sideways */
+.cmap-wrap{display:flex;flex-wrap:wrap;min-width:0}.cmap-wrap .zhead{flex-wrap:wrap;white-space:normal}.cmap-wrap .node .nt{overflow-wrap:anywhere}
 .secnav-map,#nmap{overflow-x:auto}
 .subpages{display:grid;gap:18px;min-width:0}
 .subpages > *,.subpage > *{min-width:0}
@@ -1074,11 +1160,12 @@ dl.pgrid dd{margin:2px 0 0;font-family:var(--mono);font-size:.95rem;font-variant
 .subpage.grid2 > .panel:nth-child(2):last-of-type{grid-column:auto}
 .subpage .panel table{max-width:100%}
 .subpage .panel .tblwrap,.subpage .panel:has(> table){overflow-x:auto}
-.ga-list{display:grid;gap:4px;margin-top:8px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.ga-list{display:grid;gap:4px;margin-top:8px;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr))}
 .ga-list label{display:flex;gap:8px;align-items:center;padding:6px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px;cursor:pointer;min-width:0}
 .ga-list label span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ga-list label:has(input:checked){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
-.subpage > .subfoot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.subpage > .subfoot{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px}
+.subfoot>.btn{flex:none;width:auto;max-width:100%;min-width:0}.subfoot>:first-child{justify-self:start}.subfoot>:last-child{justify-self:end}.subfoot .sf-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .node.done .dot{background:color-mix(in srgb,var(--ok) 30%,var(--panel2));border-color:var(--ok)}
 .faults.one{grid-template-columns:minmax(0,1fr)}
 .ph-g-control .ph-top > .label{color:var(--c-control)}
@@ -1207,7 +1294,7 @@ footer{margin-top:40px;color:var(--muted);font-size:.8rem;border-top:1px solid v
 .subchips button[aria-current="true"] i{color:var(--bg)}
 .subfoot .btn{display:inline-flex;gap:6px;align-items:center;max-width:100%}
 .dev-iphone .subfoot,.dev-phone .subfoot,.touch.narrow .subfoot{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom));z-index:30;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--line);margin-inline:-16px;padding:8px 16px;flex-wrap:nowrap}
-.dev-iphone .subfoot .btn,.dev-phone .subfoot .btn,.touch.narrow .subfoot .btn{min-height:44px;min-width:0;justify-content:center}
+.dev-iphone .subfoot .btn,.dev-phone .subfoot .btn,.touch.narrow .subfoot .btn{min-height:44px;min-width:0;justify-content:center;width:100%}
 .dev-iphone .subfoot .sf-t,.dev-phone .subfoot .sf-t,.touch.narrow .subfoot .sf-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .dev-iphone .subfoot>.note,.dev-phone .subfoot>.note,.touch.narrow .subfoot>.note{display:none}.dev-iphone .subfoot,.dev-phone .subfoot,.touch.narrow .subfoot{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:8px}.narrow .st-cont h2{font-size:1.25rem}
 .dev-iphone .subfoot>.btn:last-child,.dev-phone .subfoot>.btn:last-child,.touch.narrow .subfoot>.btn:last-child{justify-self:end}
@@ -6072,7 +6159,7 @@ onShow.gain={leave:()=>{if(A.playing)play(false)}};
 const ZC={blue:"var(--lane-mon)",amber:"var(--lane-main)",purple:"var(--lane-fx)",teal:"var(--lane-grp)",yellow:"var(--lane-mtx)",grey:"var(--lane-dca)"};
 function navMap(zones,cur,opts){ // zones:[{z,d,c,items:[{id,t,done}]}]
   let n=0;const cols=zones.map(z=>`${Math.max(1,z.items.length)}fr`).join(" "),total=zones.reduce((a,z)=>a+z.items.length,0);
-  return `<div class="cmap" style="grid-template-columns:${cols};min-width:${Math.max(560,total*96)}px">`+zones.map(z=>`<div class="zone" style="--zc:${ZC[z.c]||ZC.blue}"><div class="zhead"><b>${z.z}</b><span>${z.d||""}</span></div><div class="znodes">`+
+  return `<div class="cmap cmap-wrap">`+zones.map(z=>`<div class="zone" style="--zc:${ZC[z.c]||ZC.blue};flex:${Math.max(1,z.items.length)} 1 ${Math.max(1,z.items.length)*96}px"><div class="zhead"><b>${z.z}</b><span>${z.d||""}</span></div><div class="znodes">`+
     z.items.map(it=>{n++;return `<button class="node${it.done?" done":""}" ${it.id===cur?`aria-current="${opts&&opts.current||"step"}"`:""} data-nav="${it.id}"><span class="dot"><span>${it.done?"✓":(opts&&opts.labels?opts.labels[n-1]:n)}</span></span><span class="nt">${it.t}</span></button>`}).join("")+`</div></div>`).join("")+`</div>`;
 }
 const SUBNAV={
@@ -6318,40 +6405,86 @@ if(pxs){pxs.setAttribute("viewBox","0 0 640 190");
 }
 
 /* ---- placement explorer ---- */
+/* ---- realistic mic placement artwork: shared parts (drawn in SVG, hardware colours stay the same in both themes) ---- */
+const PLD=`<defs>
+ <pattern id="plMesh" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="3" fill="#9aa0a6"/><path d="M0 0H3M0 0V3" stroke="#5d6267" stroke-width=".8"/></pattern>
+ <radialGradient id="plGrille" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient>
+ <linearGradient id="plBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b6066"/><stop offset=".35" stop-color="#2c2f33"/><stop offset="1" stop-color="#121416"/></linearGradient>
+ <linearGradient id="plChrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f4f6"/><stop offset=".45" stop-color="#a7adb3"/><stop offset=".55" stop-color="#6f757b"/><stop offset="1" stop-color="#c9cdd1"/></linearGradient>
+ <linearGradient id="plChromeV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6f757b"/><stop offset=".4" stop-color="#eef0f2"/><stop offset="1" stop-color="#80868c"/></linearGradient>
+ <linearGradient id="plSilver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9ecef"/><stop offset=".5" stop-color="#b3b8bd"/><stop offset="1" stop-color="#7d8388"/></linearGradient>
+ <radialGradient id="plBrass" cx=".5" cy=".5" r=".55"><stop offset="0" stop-color="#f3d27a"/><stop offset=".55" stop-color="#c99a3b"/><stop offset="1" stop-color="#8a6420"/></radialGradient>
+ <linearGradient id="plShell" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d1f22"/><stop offset=".3" stop-color="#c2393c"/><stop offset=".55" stop-color="#8f2427"/><stop offset="1" stop-color="#4f1012"/></linearGradient>
+ <linearGradient id="plShellV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4f1012"/><stop offset=".45" stop-color="#c2393c"/><stop offset="1" stop-color="#5a1416"/></linearGradient>
+ <linearGradient id="plHead" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfaf5"/><stop offset="1" stop-color="#d8d4c8"/></linearGradient>
+ <radialGradient id="plSkin" cx=".6" cy=".35" r=".8"><stop offset="0" stop-color="#bfa48d"/><stop offset="1" stop-color="#8a7260"/></radialGradient>
+ <radialGradient id="plCone" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#4a4a4a"/><stop offset=".25" stop-color="#1c1c1c"/><stop offset=".9" stop-color="#2e2e2e"/><stop offset="1" stop-color="#111"/></radialGradient>
+ <pattern id="plCloth" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#b9a77f"/><path d="M0 0L4 4M4 0L0 4" stroke="#8c7b56" stroke-width=".7"/></pattern>
+ <pattern id="plTolex" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#1d1d1f"/><circle cx="1.5" cy="1.5" r=".7" fill="#2b2b2e"/><circle cx="4" cy="3.5" r=".6" fill="#28282b"/></pattern>
+ <linearGradient id="plSpruce" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1d39a"/><stop offset=".6" stop-color="#d8ac63"/><stop offset="1" stop-color="#a8742f"/></linearGradient>
+ <linearGradient id="plWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b98a52"/><stop offset=".5" stop-color="#8c5f2e"/><stop offset="1" stop-color="#5d3c1a"/></linearGradient>
+ <linearGradient id="plCab" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#26292d"/><stop offset="1" stop-color="#3a3f45"/></linearGradient>
+</defs>`;
+/* a mic pointing along +x from (0,0) = the front of the grille. kind: vox (ball grille), inst (flat grille), sdc (pencil condenser), kick (large egg), clip (small clip-on dynamic) */
+const plMic=(x,y,a,kind="inst",s=1)=>{let g;
+ if(kind==="vox")g=`<path d="M30 -9 L92 -6.5 L92 6.5 L30 9Z" fill="url(#plBody)"/><rect x="92" y="-6" width="8" height="12" rx="1.5" fill="#4a4e53"/><rect x="25" y="-10" width="6" height="20" rx="1.5" fill="url(#plChrome)"/><ellipse cx="13" cy="0" rx="14" ry="13" fill="url(#plMesh)" stroke="#55595e"/><ellipse cx="13" cy="0" rx="14" ry="13" fill="url(#plGrille)"/>`;
+ else if(kind==="sdc")g=`<rect x="8" y="-6" width="62" height="12" rx="2" fill="url(#plSilver)" stroke="#6f757b" stroke-width=".6"/><rect x="0" y="-6.5" width="10" height="13" rx="2" fill="url(#plMesh)" stroke="#55595e" stroke-width=".6"/><rect x="0" y="-6.5" width="10" height="13" rx="2" fill="url(#plGrille)"/><rect x="58" y="-6" width="2" height="12" fill="#6f757b"/>`;
+ else if(kind==="kick")g=`<path d="M26 -11 L60 -8 L60 8 L26 11Z" fill="url(#plBody)"/><ellipse cx="15" cy="0" rx="17" ry="16" fill="url(#plMesh)" stroke="#55595e"/><ellipse cx="15" cy="0" rx="17" ry="16" fill="url(#plGrille)"/><rect x="60" y="-5" width="7" height="10" rx="1.5" fill="#4a4e53"/>`;
+ else if(kind==="clip")g=`<rect x="12" y="-5" width="26" height="10" rx="2" fill="url(#plBody)"/><rect x="0" y="-6.5" width="14" height="13" rx="3" fill="url(#plMesh)" stroke="#55595e" stroke-width=".6"/><rect x="0" y="-6.5" width="14" height="13" rx="3" fill="url(#plGrille)"/>`;
+ else g=`<path d="M22 -8 L86 -6 L86 6 L22 8Z" fill="url(#plBody)"/><rect x="86" y="-5.5" width="7" height="11" rx="1.5" fill="#4a4e53"/><rect x="18" y="-9" width="5" height="18" rx="1" fill="url(#plChrome)"/><rect x="0" y="-9" width="20" height="18" rx="4" fill="url(#plMesh)" stroke="#55595e"/><rect x="0" y="-9" width="20" height="18" rx="4" fill="url(#plGrille)"/>`;
+ return `<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})">${g}</g>`};
+/* a chrome boom stand from the floor at (x,floorY) up to (topX,topY) with a boom arm to (bx,by) */
+const plStand=(x,fy,ty,bx,by)=>`<path d="M${x-22} ${fy} L${x} ${fy-8} L${x+22} ${fy}" stroke="#a3a9af" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M${x} ${fy-8} V${ty}" stroke="#a3a9af" stroke-width="4" stroke-linecap="round"/><circle cx="${x}" cy="${ty}" r="4.5" fill="#2a2d31" stroke="#6f757b"/><path d="M${x} ${ty} L${bx} ${by}" stroke="#a3a9af" stroke-width="3" stroke-linecap="round"/>`;
+const plCym=(cx,cy,rx,ry)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#plBrass)" stroke="#7a5718" stroke-width=".8"/><ellipse cx="${cx}" cy="${cy}" rx="${rx*.66}" ry="${ry*.66}" fill="none" stroke="#a87d2b" stroke-width=".5" opacity=".7"/><ellipse cx="${cx}" cy="${cy}" rx="${rx*.33}" ry="${ry*.33}" fill="none" stroke="#a87d2b" stroke-width=".5" opacity=".7"/><ellipse cx="${cx}" cy="${cy-ry*.4}" rx="${rx*.16}" ry="${ry*1.1}" fill="#d9ad4c" stroke="#7a5718" stroke-width=".6"/>`;
+/* a drum seen from the side: shell with chrome hoops and lugs */
+const plDrum=(x,y,w,h,lugs=4)=>{let l="";for(let i=1;i<=lugs;i++){const lx=x+w*i/(lugs+1)-4;l+=`<rect x="${lx}" y="${y+h*.3}" width="8" height="${h*.4}" rx="2" fill="url(#plChromeV)" stroke="#6f757b" stroke-width=".5"/>`}
+ return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#plShell)"/>${l}<rect x="${x-3}" y="${y-4}" width="${w+6}" height="6" rx="2" fill="url(#plChrome)"/><rect x="${x-3}" y="${y+h-2}" width="${w+6}" height="6" rx="2" fill="url(#plChrome)"/><rect x="${x}" y="${y-6}" width="${w}" height="3" fill="url(#plHead)"/>`};
+/* a floor wedge in side profile, front face toward the performer (up and to the left) */
+const plWedge=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M0 0 L70 0 L70 -18 L18 -40 Z" fill="url(#plCab)" stroke="#111" stroke-width="1"/><path d="M4 -3 L21 -36 L66 -17 L66 -3Z" fill="url(#plMesh)" opacity=".9"/><path d="M4 -3 L21 -36 L66 -17 L66 -3Z" fill="url(#plGrille)" opacity=".6"/></g>`;
+const plHeadSide=(x,y)=>`<g transform="translate(${x-70} ${y-80})"><path d="M44 124 C34 106 32 90 34 72 C37 46 56 34 78 34 C99 34 112 48 113 64 L118 74 L112 77 L114 82 L109 84 L111 89 L106 92 C106 101 99 106 91 105 L90 124 Z" fill="url(#plSkin)"/><path d="M34 74 C34 46 56 32 80 33 C98 34 109 43 112 56 C99 49 82 48 68 55 C56 62 50 76 48 92 C40 88 34 82 34 74Z" fill="#3b3430"/><ellipse cx="64" cy="76" rx="6" ry="9" fill="#9c8370"/></g>`;
 const PL=[
  {id:"vox",t:"Lead vocal",how:"Lips 2–5 cm from the grille, singing straight down the mic's axis. The stand's boom keeps the mic level; the wedge sits behind, in the cardioid's dead spot.",watch:"Cupping the grille turns a cardioid nearly omni and invites feedback. Singers drifting off-axis between lines lose level and top end.",
-  svg:`<circle class="plhead" cx="70" cy="80" r="34"/><path class="plface" d="M100 70 l10 10 l-8 4"/><path class="pl-ax" d="M108 82 H128"/>
-   <g transform="translate(128 82)"><rect class="pxbody" x="16" y="-5" width="52" height="10" rx="3"/><rect class="pxmic" x="0" y="-8" width="22" height="16" rx="8"/></g>
-   <path class="stand" d="M196 82 L240 120 V190"/><path class="stand" d="M220 190 H260"/><text class="ps2" x="119" y="62">2–5 cm</text>
-   <g transform="translate(300 172) rotate(-20)"><path class="wedge" d="M-30 -12 H30 L22 12 H-22Z"/></g><text class="ps2" x="300" y="150">wedge in the null</text><path class="pl-null" d="M250 100 L290 150"/>`},
+  svg:`${PLD}${plStand(262,202,126,230,97)}${plHeadSide(72,92)}<path class="pl-ax" d="M113 98 H131"/>${plMic(131,98,0,"vox")}<text class="ps2" x="168" y="74">2–5 cm</text>
+ ${plWedge(318,202)}<path class="pl-null" d="M236 104 L332 166"/><text class="ps2" x="372" y="146">wedge in the null</text>`},
  {id:"snare",t:"Snare",how:"2–5 cm above the rim, angled about 45° down toward the centre of the head. Point the back of the mic (its null) at the hi-hat.",watch:"Too close to the rim and the drummer hits it. Pointing at the shell instead of the head gives a boxy, ringy sound.",
-  svg:`<rect class="pldrum" x="80" y="120" width="170" height="44" rx="4"/><path class="plhead2" d="M80 120 H250"/><text class="ps2" x="165" y="148">snare</text>
-   <ellipse class="cym" cx="330" cy="70" rx="50" ry="6"/><path class="stand" d="M330 76 V190"/><text class="ps2" x="330" y="56">hi-hat</text>
-   <g transform="translate(110 100) rotate(40)"><rect class="pxmic" x="-14" y="-8" width="22" height="16" rx="8"/><rect class="pxbody" x="4" y="-5" width="50" height="10" rx="3"/></g>
-   <path class="pl-ax" d="M110 100 L150 128"/><path class="pl-null" d="M136 80 L300 72"/><text class="tl" x="190" y="92">null aimed at the hat</text><text class="tl" x="40" y="100">2–5 cm</text>`},
+  svg:`${PLD}${plCym(372,82,62,7)}${plCym(372,90,62,7)}<path d="M372 96 V202" stroke="#a3a9af" stroke-width="4"/><path d="M350 202 L372 194 L394 202" stroke="#a3a9af" stroke-width="3" fill="none"/><text class="ps2" x="372" y="62">hi-hat</text>
+ ${plDrum(60,128,190,48,5)}<text class="ps2" x="155" y="196">snare</text>
+ <path d="M248 112 L252 128" stroke="#a3a9af" stroke-width="4" stroke-linecap="round"/>${plMic(220,108,-30,"inst",.9)}
+ <path class="pl-ax" d="M220 108 L170 128"/><path class="pl-null" d="M300 62 L346 70"/><text class="tl" x="262" y="44">null aimed at the hat</text><text class="tl" x="168" y="100">2–5 cm</text>`},
  {id:"kick",t:"Kick drum",how:"Inside: a boundary or large dynamic on the pillow, a few cm from the beater head for attack. Outside: a large dynamic at the port in the resonant head for the low end.",watch:"Using both? They're at different distances, so check the polarity and the time alignment, or they'll cancel the low end.",
-  svg:`<rect class="pldrum" x="60" y="50" width="240" height="120" rx="10"/><path class="plhead2" d="M60 50 V170 M300 50 V170"/><circle class="plport" cx="300" cy="125" r="13"/>
-   <text class="tl" x="40" y="42">beater head</text><text class="tl" x="250" y="42">resonant head</text><rect class="plpillow" x="80" y="150" width="120" height="16" rx="8"/>
-   <circle class="pxmic" cx="110" cy="140" r="9"/><text class="ps2" x="120" y="122">inside mic</text>
-   <g transform="translate(320 125)"><rect class="pxmic" x="0" y="-9" width="24" height="18" rx="9"/><rect class="pxbody" x="22" y="-6" width="34" height="12" rx="3"/></g><text class="ps2" x="350" y="105">outside, at the port</text>`},
+  svg:`${PLD}<rect x="70" y="58" width="236" height="116" fill="url(#plShell)"/><rect x="80" y="66" width="216" height="100" fill="#141517" opacity=".88"/>
+ <rect x="64" y="52" width="9" height="128" rx="2" fill="url(#plChromeV)"/><rect x="303" y="52" width="9" height="128" rx="2" fill="url(#plChromeV)"/><rect x="72" y="54" width="4" height="124" fill="url(#plHead)"/><rect x="300" y="54" width="4" height="124" fill="url(#plHead)"/>
+ <rect x="299" y="110" width="6" height="24" fill="#141517"/><path d="M34 172 L60 120" stroke="#a3a9af" stroke-width="3"/><circle cx="62" cy="116" r="6" fill="#d9d4c7" stroke="#8a8578"/>
+ <rect x="84" y="148" width="130" height="16" rx="8" fill="#cfc6b5"/>${plMic(92,132,0,"kick",.75)}
+ ${plStand(398,202,152,372,124)}${plMic(316,122,0,"kick",.85)}
+ <text class="tl" x="40" y="42">beater head</text><text class="tl" x="262" y="42">resonant head</text><text class="ps2" x="150" y="104">inside mic</text><text class="ps2" x="386" y="98">outside, at the port</text>`},
  {id:"amp",t:"Guitar amp",how:"Right against the grille cloth. Start between the centre of the cone and its edge, then move to taste.",watch:"Centre of the cone is brighter and harsher; toward the edge is darker and fuller. Turning the mic off-axis also softens the top.",
-  svg:`<rect class="amp" x="90" y="20" width="220" height="170" rx="8"/><circle class="plcone" cx="200" cy="105" r="70"/><circle class="plcone2" cx="200" cy="105" r="18"/>
-   <circle class="plpos b" cx="200" cy="105" r="7"/><circle class="plpos s" cx="235" cy="105" r="7"/><circle class="plpos d" cx="262" cy="105" r="7"/>
-   <text class="lg" x="330" y="70">● centre: bright</text><text class="lg" x="330" y="100">● between: start here</text><text class="lg" x="330" y="130">● edge: darker</text>`},
+  svg:`${PLD}<rect x="88" y="16" width="224" height="180" rx="8" fill="url(#plTolex)" stroke="#000"/><rect x="104" y="30" width="192" height="152" rx="3" fill="url(#plCloth)"/>
+ <circle cx="200" cy="106" r="66" fill="url(#plCone)" opacity=".38"/><circle cx="200" cy="106" r="18" fill="#2a2a2a" opacity=".45"/><rect x="178" y="20" width="44" height="7" rx="2" fill="url(#plSilver)"/>
+ <circle class="plpos b" cx="200" cy="106" r="7"/><circle class="plpos d" cx="262" cy="106" r="7"/>
+ <circle cx="235" cy="106" r="12" fill="url(#plMesh)" stroke="#2a2d31" stroke-width="2"/><circle cx="235" cy="106" r="12" fill="url(#plGrille)"/>
+ <text class="lg" x="330" y="70">● centre: bright</text><text class="lg" x="330" y="100">◉ between: start here</text><text class="lg" x="330" y="130">● edge: darker</text>`},
  {id:"ac",t:"Acoustic guitar",how:"A small condenser 15–20 cm away, aimed where the neck meets the body (around the 12th–14th fret). On a loud stage, use the guitar's pickup through a DI instead, or as well.",watch:"Aiming at the sound hole gives a boomy, woolly sound. The mic needs phantom power.",
-  svg:`<path class="plgtr" d="M70 110 C70 60 120 50 150 70 C170 55 200 58 210 80 C220 100 210 130 190 140 C200 165 170 180 150 165 C120 185 70 170 70 110Z"/><circle class="plport" cx="155" cy="112" r="16"/>
-   <rect class="plneck" x="205" y="96" width="170" height="20" rx="3"/><g transform="translate(232 40) rotate(70)"><rect class="pxmic" x="-14" y="-8" width="22" height="16" rx="8"/><rect class="pxbody" x="4" y="-5" width="60" height="10" rx="3"/></g>
-   <path class="pl-ax" d="M228 52 L214 92"/><text class="tl" x="250" y="40">15–20 cm, at the neck joint</text><path class="cable" d="M75 130 C40 150 40 190 90 190 H140"/><rect class="sbox2" x="140" y="180" width="40" height="20" rx="3"/><text class="tl" x="188" y="195">DI box</text>`},
+  svg:`${PLD}${plStand(440,204,24,240,12)}
+ <rect x="205" y="98" width="168" height="18" rx="2" fill="#3b2a20"/><path d="M222 98 V116" stroke="#c9c2b0" stroke-width="1"/><path d="M240 98 V116" stroke="#c9c2b0" stroke-width="1"/><path d="M257 98 V116" stroke="#c9c2b0" stroke-width="1"/><path d="M273 98 V116" stroke="#c9c2b0" stroke-width="1"/><path d="M288 98 V116" stroke="#c9c2b0" stroke-width="1"/><path d="M302 98 V116" stroke="#c9c2b0" stroke-width="1"/><path d="M315 98 V116" stroke="#c9c2b0" stroke-width="1"/><path d="M327 98 V116" stroke="#c9c2b0" stroke-width="1"/><path d="M338 98 V116" stroke="#c9c2b0" stroke-width="1"/><path d="M348 98 V116" stroke="#c9c2b0" stroke-width="1"/><path d="M357 98 V116" stroke="#c9c2b0" stroke-width="1"/><path d="M365 98 V116" stroke="#c9c2b0" stroke-width="1"/><path d="M372 94 L414 88 L418 122 L372 118Z" fill="#3b2a20"/>
+ <path d="M70 110 C70 60 120 50 150 70 C170 55 200 58 210 80 C220 100 210 130 190 140 C200 165 170 180 150 165 C120 185 70 170 70 110Z" fill="url(#plSpruce)" stroke="#6b4a24" stroke-width="2"/>
+ <circle cx="155" cy="112" r="20" fill="none" stroke="#6b4a24" stroke-width="3" stroke-dasharray="2 2"/><circle cx="155" cy="112" r="16" fill="#1a1208"/><rect x="92" y="98" width="9" height="30" rx="2" fill="#3b2a20"/>
+ <path d="M96 101 L414 99" stroke="#e8e4da" stroke-width=".6"/><path d="M96 104 L414 102" stroke="#e8e4da" stroke-width=".6"/><path d="M96 107 L414 105" stroke="#e8e4da" stroke-width=".6"/><path d="M96 110 L414 108" stroke="#e8e4da" stroke-width=".6"/><path d="M96 113 L414 111" stroke="#e8e4da" stroke-width=".6"/><path d="M96 116 L414 114" stroke="#e8e4da" stroke-width=".6"/>${plMic(222,62,-73,"sdc",.9)}<path class="pl-ax" d="M222 62 L212 96"/><text class="tl" x="250" y="52">15–20 cm, at the neck joint</text>
+ <path class="cable" d="M71 132 C40 150 40 190 90 190 H140"/><rect x="140" y="178" width="42" height="22" rx="3" fill="url(#plSilver)" stroke="#55595e"/><text class="tl" x="190" y="195">DI box</text>`},
  {id:"oh",t:"Overheads",how:"A pair of condensers 60–100 cm above the kit, either side, the same distance from the snare so it stays in the centre of the image.",watch:"Unequal distances to the snare cause phase problems when the two are mixed. Too low and the cymbals dominate.",
-  svg:`<rect class="pldrum" x="140" y="150" width="80" height="34" rx="4"/><circle class="kit" cx="100" cy="172" r="18"/><circle class="kit" cx="260" cy="168" r="22"/><ellipse class="cym" cx="80" cy="120" rx="44" ry="5"/><ellipse class="cym" cx="290" cy="116" rx="48" ry="5"/>
-   <circle class="pxmic" cx="110" cy="40" r="9"/><circle class="pxmic" cx="250" cy="40" r="9"/><path class="pl-ax" d="M110 40 L180 150 L250 40"/><text class="tl" x="40" y="30">OH left</text><text class="tl" x="262" y="30">OH right</text><text class="ps2" x="180" y="96">equal distance to the snare</text>`},
+  svg:`${PLD}${plStand(26,204,18,70,14)}${plStand(434,204,18,210,14)}
+ ${plCym(72,116,42,5)}${plCym(300,104,48,5)}<path d="M72 120 V202 M300 108 V202" stroke="#a3a9af" stroke-width="3"/>
+ ${plDrum(232,140,62,52,3)}${plDrum(110,142,60,22,3)}<circle cx="180" cy="168" r="34" fill="url(#plHead)" stroke="#a3a9af" stroke-width="5"/>
+ ${plMic(70,60,-90,"sdc",.7)}${plMic(210,60,-90,"sdc",.7)}<path class="pl-ax" d="M70 60 L140 140 L210 60"/>
+ <text class="tl" x="80" y="38">OH left</text><text class="tl" x="220" y="38">OH right</text><text class="ps2" x="140" y="200">equal distance to the snare</text>`},
  {id:"hat",t:"Hi-hat",how:"A small condenser 10–15 cm above the top cymbal, pointing down, over the half away from the drummer.",watch:"Right at the edge catches the puff of air as the hats close. Keep it clear of the drummer's sticks.",
-  svg:`<ellipse class="cym" cx="180" cy="130" rx="110" ry="10"/><ellipse class="cym" cx="180" cy="142" rx="110" ry="10"/><path class="stand" d="M180 150 V200"/>
-   <g transform="translate(220 50) rotate(90)"><rect class="pxmic" x="-14" y="-8" width="22" height="16" rx="8"/><rect class="pxbody" x="4" y="-5" width="0" height="10" rx="3"/></g><path class="stand" d="M220 36 V10 H330"/>
-   <path class="pl-ax" d="M220 64 V120"/><text class="tl" x="230" y="96">10–15 cm</text><path class="pl-null" d="M80 128 q-14 -20 -4 -34"/><text class="tl" x="20" y="80">air puff here</text>`},
+  svg:`${PLD}${plStand(392,204,20,232,16)}<path d="M180 148 V204" stroke="#a3a9af" stroke-width="4"/><path d="M180 120 V108" stroke="#a3a9af" stroke-width="2.5"/>
+ ${plCym(180,142,112,9)}${plCym(180,130,112,9)}${plMic(232,70,-90,"sdc",.8)}
+ <path class="pl-ax" d="M232 70 V120"/><text class="tl" x="242" y="98">10–15 cm</text><path class="pl-null" d="M76 128 q-14 -20 -4 -34"/><text class="tl" x="20" y="80">air puff here</text>`},
  {id:"tom",t:"Toms",how:"A clip-on or small dynamic 3–5 cm above the head, near the rim, angled toward the centre.",watch:"Out of the stick path. Toms ring and spill into each other; a gate or careful EQ helps more than moving the mic further away.",
-  svg:`<rect class="pldrum" x="100" y="100" width="170" height="80" rx="6"/><path class="plhead2" d="M100 100 H270"/><text class="ps2" x="185" y="146">tom</text>
-   <path class="stand" d="M110 100 V70 L140 62"/><g transform="translate(150 66) rotate(40)"><rect class="pxmic" x="-12" y="-7" width="18" height="14" rx="7"/></g><path class="pl-ax" d="M150 66 L190 98"/><text class="tl" x="160" y="50">3–5 cm, near the rim</text>`}
+  svg:`${PLD}${plDrum(100,104,170,72,5)}<text class="ps2" x="185" y="196">tom</text>
+ <path d="M104 100 L118 74" stroke="#a3a9af" stroke-width="4" stroke-linecap="round"/>${plMic(150,78,207,"clip",1)}
+ <path class="pl-ax" d="M150 78 L190 100"/><text class="tl" x="160" y="58">3–5 cm, near the rim</text>`}
 ];
 const plPanel=[...document.querySelectorAll("#v-mics h2")].find(h=>h.textContent.startsWith("Starting positions"));
 if(plPanel){const panel=plPanel.closest(".panel");const box=document.createElement("div");box.className="plx";
@@ -7812,13 +7945,18 @@ if(curView)markSeen(curView);
 
 
 
-/* send a report or feedback straight to the developer's inbox; fall back to the tester's mail app */
+/* send a report or feedback straight to the developer's inbox from the page; never opens the tester's mail app.
+   Unsent reports are kept in this browser and retried when the page is next online. */
 window.SPT_MAIL="j.butters.rec@gmail.com";
+const RQ="spt-report-queue";
+async function postReport(subject,text){try{const r=await fetch("https://formsubmit.co/ajax/"+SPT_MAIL,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:subject,_captcha:"false",_template:"box",message:text})});
+  const j=await r.json().catch(()=>({}));return r.ok&&String(j.success)!=="false"}catch(e){return false}}
 window.sendReport=async(subject,text,msgEl)=>{msgEl.textContent="Sending…";
-  try{const r=await fetch("https://formsubmit.co/ajax/"+SPT_MAIL,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:subject,_captcha:"false",_template:"box",message:text})});
-    const j=await r.json().catch(()=>({}));if(r.ok&&String(j.success)!=="false"){msgEl.textContent="Sent. Thank you!";return true}}catch(e){}
-  location.href="mailto:"+SPT_MAIL+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(text);
-  msgEl.textContent="Couldn't send from here, so your email app should open with the report filled in. Just press send.";return false};
+  if(await postReport(subject,text)){msgEl.textContent="Sent. Thank you!";return true}
+  const q=store.get(RQ,[]);q.push({subject,text});store.set(RQ,q.slice(-20));
+  msgEl.textContent="Couldn't reach the server just now, so your report is saved on this device. It will send by itself next time you open the app with a connection.";return false};
+async function flushReports(){const q=store.get(RQ,[]);if(!q.length||!navigator.onLine)return;const left=[];for(const m of q)if(!await postReport(m.subject,m.text))left.push(m);store.set(RQ,left)}
+addEventListener("online",flushReports);setTimeout(flushReports,4000);
 
 /* =========================================================
    TESTER FEEDBACK — send by email or copy
@@ -7836,7 +7974,7 @@ F.addEventListener("input",upd);F.addEventListener("toggle",upd);upd();
 $("#fb-copy").addEventListener("click",async()=>{const t=text();let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}
   if(!ok){const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{ok=document.execCommand("copy")}catch(e){}ta.remove()}
   $("#fb-msg").textContent=ok?"Copied. Paste it into a message to whoever sent you the link.":"Couldn't copy automatically. Use the Send button instead."});
-$("#fb-send").addEventListener("click",async()=>{const B=$("#fb-send");B.disabled=true;await sendReport("Signal Path Trainer feedback: "+val("role"),text(),$("#fb-msg"));B.disabled=false});
+$("#fb-send").addEventListener("click",async()=>{const B=$("#fb-send");if(B.disabled)return;if(!F.querySelector("input:checked")&&!$("#fb-bad").value.trim()&&!$("#fb-want").value.trim()){$("#fb-msg").textContent="Answer at least one question first.";return}B.disabled=true;const ok=await sendReport("Signal Path Trainer feedback: "+val("role"),text(),$("#fb-msg"));F.querySelectorAll("input").forEach(i=>i.checked=false);$("#fb-bad").value="";$("#fb-want").value="";setTimeout(()=>B.disabled=false,3000)});
 })();
 
 
@@ -7856,19 +7994,19 @@ d.innerHTML=`<form method="dialog" class="fb-body">
  <div class="ctl"><label for="rp-exp">What did you expect to happen? (optional)</label><textarea id="rp-exp" rows="2"></textarea></div>
  <fieldset><legend>How bad is it?</legend><div class="fb-chips"><label><input type="radio" name="rp-sev" value="Stops me using it">Stops me using it</label><label><input type="radio" name="rp-sev" value="Annoying">Annoying</label><label><input type="radio" name="rp-sev" value="Small thing">Small thing</label></div></fieldset>
  <p class="note">The page you're on, your device type and theme are added. Don't include names, passwords or venue details.</p>
- <div class="st-btns"><button type="button" class="btn primary" id="rp-send">Send report</button><button type="button" class="btn" id="rp-copy">Copy report</button><button class="btn" value="close">Close</button></div>
- <p class="note" id="rp-msg" aria-live="polite"></p></form>`;
+ <p class="note" id="rp-msg" aria-live="polite"></p><div class="st-btns"><button type="button" class="btn primary" id="rp-send">Send report</button><button type="button" class="btn" id="rp-copy">Copy report</button><button class="btn" value="close">Close</button></div>
+ </form>`;
 document.body.appendChild(d);
 const $d=s=>d.querySelector(s);
 function where(){const v=(typeof curView!=="undefined"&&curView)||"home",sub=window.SUBNOW&&SUBNOW[v]?SUBNOW[v]():"",it=sub&&SUBNAV[v]?SUBNAV[v].flatMap(z=>z.items).find(i=>i.id===sub):null;
-  return {v,sub,txt:(NAMES_V[v]||v)+(it?" › "+it.t:"")}}
+  return {v,sub,txt:(NAMES_V[v]||(v==="home"?"Home":v))+(it?" › "+it.t:"")}}
 function text(){const w=where(),H=document.documentElement,sev=d.querySelector('input[name="rp-sev"]:checked');
   const dev=["dev-iphone","dev-ipad","dev-phone"].find(c=>H.classList.contains(c))||(H.classList.contains("touch")?"touch":"desktop");
   return `Page: ${w.txt} (#${w.v}${w.sub?"/"+w.sub:""})\nHow bad: ${sev?sev.value:"—"}\n\nWhat went wrong:\n${$d("#rp-what").value.trim()||"—"}\n\nExpected:\n${$d("#rp-exp").value.trim()||"—"}\n\n---\nDevice: ${dev}, ${innerWidth}×${innerHeight} · Theme: ${window.THEME?THEME.get():"?"} · Build: ${document.querySelector('meta[name="spt-build"]')?.content||"offline file"}${ERR.length?"\nErrors seen: "+ERR.join(" | "):""}`}
 function upd(){}
 $d("#rp-send").addEventListener("click",async()=>{if(!$d("#rp-what").value.trim()){$d("#rp-msg").textContent="Say what went wrong first.";$d("#rp-what").focus();return}
-  const B=$d("#rp-send");B.disabled=true;await sendReport("Signal Path Trainer problem: "+$d("#rp-what").value.trim().slice(0,60),text(),$d("#rp-msg"));B.disabled=false});
-b.addEventListener("click",()=>{$d("#rp-where").textContent="You're on: "+where().txt;$d("#rp-msg").textContent="";upd();d.showModal();$d("#rp-what").focus()});
+  const B=$d("#rp-send");if(B.disabled)return;B.disabled=true;await sendReport("Signal Path Trainer problem: "+$d("#rp-what").value.trim().slice(0,60),text(),$d("#rp-msg"));$d("#rp-msg").scrollIntoView({block:"nearest"});$d("form").reset();setTimeout(()=>{if(d.open)d.close();B.disabled=false},2200)});
+b.addEventListener("click",()=>{$d("#rp-where").textContent="You're on: "+where().txt;$d("#rp-msg").textContent="";$d("#rp-send").disabled=false;upd();d.showModal();$d("#rp-what").focus()});
 d.addEventListener("input",upd);
 $d("#rp-copy").addEventListener("click",async()=>{const t=text();let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}
   if(!ok){const ta=document.createElement("textarea");ta.value=t;d.appendChild(ta);ta.select();try{ok=document.execCommand("copy")}catch(e){}ta.remove()}
@@ -7884,5 +8022,10 @@ d.addEventListener("close",()=>{if(d.returnValue!=="close")return;$d("form").res
 <script>
 /* offline support: register the service worker when served over https */
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
+
+/* label table cells with their column heading so tables can stack on small screens */
+(function(){const lab=()=>document.querySelectorAll(".tblwrap table:not(.stacked)").forEach(t=>{const h=[...t.querySelectorAll("thead th")].map(x=>x.textContent.trim());if(!h.length)return;
+  t.querySelectorAll("tbody tr").forEach(r=>[...r.children].forEach((c,i)=>{if(h[i])c.dataset.label=h[i]}));t.classList.add("stacked")});
+ lab();let q;new MutationObserver(()=>{clearTimeout(q);q=setTimeout(lab,150)}).observe(document.body,{childList:true,subtree:true})})();
 </script>
 </body></html>
